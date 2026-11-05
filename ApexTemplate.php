@@ -11,6 +11,24 @@ use MediaWiki\MediaWikiServices;
 class ApexTemplate extends BaseTemplate {
 
 	/**
+	 * Backwards compatibility method to get personal tools the "classic way" that doesn't trigger
+	 * deprecation warnings (T422975).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
+	}
+
+	/**
 	 * Outputs the entire contents of the (X)HTML page
 	 */
 	public function execute() {
@@ -46,7 +64,8 @@ class ApexTemplate extends BaseTemplate {
 				$xmlID = $link['id'] ?? 'ca-' . $xmlID;
 				$nav[$section][$key]['attributes'] =
 					' id="' . Sanitizer::escapeIdForAttribute( $xmlID ) . '"';
-				if ( $link['class'] ) {
+				$className = $link['class'] ?? false;
+				if ( $className ) {
 					$nav[$section][$key]['attributes'] .=
 						' class="' . htmlspecialchars( $link['class'] ) . '"';
 					unset( $nav[$section][$key]['class'] );
@@ -60,10 +79,11 @@ class ApexTemplate extends BaseTemplate {
 				}
 			}
 		}
-		$this->data['namespace_urls'] = $nav['namespaces'];
+		$this->data['namespace_urls'] = $nav['associated-pages'];
 		$this->data['view_urls'] = $nav['views'];
 		$this->data['action_urls'] = $nav['actions'];
 		$this->data['variant_urls'] = $nav['variants'];
+		$this->data['personal_urls'] = $this->getPersonalToolsClassic();
 
 		// Reverse horizontally rendered navigation elements
 		if ( $this->data['rtl'] ) {
@@ -281,7 +301,7 @@ if ( $hook !== null ) {
 			switch ( $element ) {
 				case 'NAMESPACES':
 ?>
-<div id="p-namespaces" class="apex-tabs<?php
+<div id="p-associated-pages" class="apex-tabs<?php
 if ( count( $this->data['namespace_urls'] ) == 0 ) {
 	echo ' emptyPortlet';
 } ?>">
@@ -363,14 +383,14 @@ if ( count( $this->data['personal_urls'] ) == 0 ) {
 } ?>">
 	<h5><?php $this->msg( 'personaltools' ) ?></h5>
 	<ul<?php $this->html( 'userlangattributes' ) ?>>
-		<?php foreach ( $this->getPersonalTools() as $key => $item ) { ?>
+		<?php foreach ( $this->data['personal_urls'] as $key => $item ) { ?>
 			<?php if ( $key === 'userpage' ) { ?>
 			<?php echo $this->makeListItem( $key, $item ); ?>
 			<?php } ?>
 		<?php } ?>
 	</ul>
 	<ul<?php $this->html( 'userlangattributes' ) ?> class="apex-menu-popup">
-		<?php foreach ( $this->getPersonalTools() as $key => $item ) { ?>
+		<?php foreach ( $this->data['personal_urls'] as $key => $item ) { ?>
 			<?php if ( $key !== 'userpage' ) { ?>
 			<?php echo $this->makeListItem( $key, $item ); ?>
 			<?php } ?>
