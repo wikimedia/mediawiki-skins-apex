@@ -1,4 +1,3 @@
-/* eslint-env node, es6 */
 module.exports = function ( grunt ) {
 	const conf = grunt.file.readJSON( 'skin.json' );
 
@@ -12,11 +11,7 @@ module.exports = function ( grunt ) {
 			options: {
 				cache: true
 			},
-			all: [
-				'**/*.{js,json}',
-				'!node_modules/**',
-				'!vendor/**'
-			]
+			all: [ '.' ]
 		},
 		stylelint: {
 			options: {
@@ -30,7 +25,8 @@ module.exports = function ( grunt ) {
 				'<%= eslint.all %>',
 				'<%= stylelint.all %>',
 				'<%= jsonlint.all %>',
-				'.{stylelintrc,eslintrc}.json'
+				'.stylelintrc.json',
+				'eslint.config.js'
 			],
 			tasks: 'test'
 		}
