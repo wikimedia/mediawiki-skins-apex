@@ -1,8 +1,17 @@
 {
 	"@metadata": {
 		"authors": [
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
-	"apex-action-delete": "ಅಳಿಸು"
+	"apex-action-addsection": "ವಿಷಯ ಸೇರಿಸಿ",
+	"apex-action-delete": "ಅಳಿಸು",
+	"apex-action-move": "ಸ್ಥಳಾಂತರಿಸಿ",
+	"apex-action-unprotect": "ರಕ್ಷಣೆಯನ್ನು ಬದಲಾಯಿಸು",
+	"apex-view-create": "ಸೃಷ್ಟಿಸು",
+	"apex-view-edit": "ಸಂಪಾದಿಸಿ",
+	"apex-view-history": "ಇತಿಹಾಸವನ್ನು ನೋಡಿ",
+	"apex-view-view": "ಓದು",
+	"apex-view-viewsource": "ಮೂಲವನ್ನು ನೋಡು"
 }
