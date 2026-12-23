@@ -1,9 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"apex-desc": "تازہ شکل تے ٻہوں ساریاں قابل استعمال بہتریاں نال Vector دا جدید ورژن",
 	"apex-action-addsection": "موضوع شامل کرو",
 	"apex-action-delete": "مٹاؤ",
 	"apex-action-move": "ٹورو",
